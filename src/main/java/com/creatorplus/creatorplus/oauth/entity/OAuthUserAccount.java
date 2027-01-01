@@ -1,6 +1,7 @@
 package com.creatorplus.creatorplus.oauth.entity;
 
 import com.creatorplus.creatorplus.common.enums.OAuthProvider;
+import com.creatorplus.creatorplus.modules.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -61,4 +62,8 @@ public class OAuthUserAccount {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 }

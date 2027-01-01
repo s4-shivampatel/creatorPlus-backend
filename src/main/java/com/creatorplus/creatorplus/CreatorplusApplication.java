@@ -8,6 +8,7 @@ public class CreatorplusApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(CreatorplusApplication.class, args);
+
 	}
 
 }

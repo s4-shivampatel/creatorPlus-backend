@@ -47,11 +47,9 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .oauth2Login(oauth2 -> oauth2
-
                         .userInfoEndpoint(userInfo -> userInfo
                                 .oidcUserService(customOidcUserService)
                         )
-
                         .defaultSuccessUrl(
                                 "http://localhost:5173/oauth-success",
                                 true
